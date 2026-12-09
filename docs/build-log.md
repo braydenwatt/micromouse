@@ -1,6 +1,4 @@
-# Micromouse Build Log & Project Journal
-
-July 2026
+# Build Log
 
 ## Project overview
 
@@ -18,8 +16,6 @@ BOM: [Micromouse BOM — FINAL v2 (ToF + MPU6500)](../hardware/micromouse-bom.xl
 - Motor driver = DRV8833C, HTSSOP-16 (not the QFN/WQFN variant): dual H-bridge, one chip drives both motors, leaded package is hand-solderable.
 - Motors: Pololu HPCB 6V, 50:1, w/ encoder, side connector (#5187).
 - Battery = 2S 7.4V LiPo
-
-## Build log (dated entries)
 
 ### 2026-07-21 — Research, design decisions, and BOM complete
 
@@ -90,12 +86,13 @@ BOM: [Micromouse BOM — FINAL v2 (ToF + MPU6500)](../hardware/micromouse-bom.xl
 
 ### 2026-10-18 — Ordered New Parts
 
-- Ordered parts for a 2nd pcb through northwestern robotics club.
+- Ordered parts for a 2nd PCB through NURC.
 - [Micromouse BOM](../hardware/micromouse-bom.xlsx) (`New` tab)
 
 ### 2026-11-19 – 2026-11-20 — PCB assembly
 
-- Mounted the MPU-6500 and four ToF sensors, then wired the motors and encoders. Screwed in motors and motor brackets.
+- Soldered power distribution, button, mpu6500, and STM.
+- Soldered ToF sensors and JST connectors for motors.
 
 <p>
   <img src="images/build-log/pcb-imu.jpg" width="260" alt="PCB with the MPU-6500 installed">
@@ -150,6 +147,7 @@ BOM: [Micromouse BOM — FINAL v2 (ToF + MPU6500)](../hardware/micromouse-bom.xl
 - **MAZE SOLVED**
 
 </details>
+
 
 ## Resources
 
