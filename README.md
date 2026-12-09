@@ -1,14 +1,14 @@
 # micromouse
 
-- STM32 robot for a 16×16 micromouse maze.
+- STM32 robot for a 16×16 (4x4 for now) micromouse maze.
 - Custom PCB, four ToF sensors, wheel encoders, and an MPU-6500.
 
 <img src="docs/images/build-log/assembled-mouse.jpg" alt="Assembled micromouse" width="500">
 
-## Tests so far
+## Current state
 
 - Encoder-based forward motion and gyro turns on the STM32G491.
-- Two square runs ended 0.5° and 1.5° off the starting heading.
+- Two square run tests with errors of 0.5° and 1.5° off the starting heading.
 
 ## Notes and files
 
@@ -18,7 +18,7 @@
 - [Turn test sketch](firmware/motion-control/motion-control.ino)
 - [Square test video](docs/videos/build-log/square-test.mp4)
 
-## Ideas to try
+## Next steps
 
 - ToF calibration and wall centering.
 - Print and assemble the 4×4 Onshape practice maze.
