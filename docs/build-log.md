@@ -10,6 +10,7 @@ BOM: [Micromouse BOM — FINAL v2 (ToF + MPU6500)](../hardware/micromouse-bom.xl
 
 ## Design
 
+- PCB exports (December 9, 2026) — [EasyEDA Pro project](../hardware/pcb/micromouse-2026-12-09.epro2) · [Gerber and drill files](../hardware/pcb/micromouse-gerbers-2026-12-09.zip)
 - Solving reliability >> speed
 - Wall sensing: ToF (VL53L1X), not IR sensing - easier choice for first build again.
 - IMU: MPU-6500 (over $$$ ISM330DHCX): budget 6-axis, SPI for fast polling, used for previous projects
