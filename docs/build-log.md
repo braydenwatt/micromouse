@@ -92,7 +92,48 @@ BOM: [Micromouse BOM — FINAL v2 (ToF + MPU6500)](../hardware/micromouse-bom.xl
 - Ordered parts for a 2nd pcb through northwestern robotics club.
 - [Micromouse BOM](../hardware/micromouse-bom.xlsx) (`New` tab)
 
-## To-Do List
+### 2026-11-19 – 2026-11-20 — PCB assembly
+
+Mounted the MPU-6500 and four ToF sensors, then wired the motors and encoders. The motors sit in brackets bolted to the PCB.
+
+<p>
+  <img src="images/build-log/pcb-imu.jpg" width="260" alt="PCB with the MPU-6500 installed">
+  <img src="images/build-log/pcb-tof.jpg" width="200" alt="Four ToF sensors and motor wiring on the bench">
+  <img src="images/build-log/mounted-motors.jpg" width="200" alt="Both motors mounted to the PCB">
+</p>
+
+### 2026-12-01 — Assembled mouse
+
+![Mouse with both wheels and the 2S LiPo installed](images/build-log/assembled-mouse.jpg)
+
+### 2026-12-03 – 2026-12-04 — Motion control
+
+Got encoder-based forward movement and repeatable 90° gyro turns working on the STM32G491. I used quadrature counts to sync the motors and hardware PWM to drive them, with GPIO for active braking. The MPU-6500 runs over SPI. I calibrate gyro bias before the run and integrate the Z-axis rate for heading.
+
+I tried different turn profiles, braking coefficients, and gains. V2.5 uses angular-rate PI control with feedforward, predictive braking, and a limit on how quickly PWM can change. It checks when the mouse stops rotating before recording the final angle. The sketch reports results on the LEDs and can abort on a stall or button press.
+
+V2.5 made a smooth 90° turn in about **400 ms** with about **0.5°** measured error. Two autonomous square runs ended **0.5°** and **1.5°** off the starting heading.
+
+[90° turn video](videos/build-log/turn-test.mp4) · [Square test video](videos/build-log/square-test.mp4) · [Single-turn test sketch](../firmware/motion-control/motion-control.ino)
+
+### 2026-12-08 – 2026-12-09 — Practice maze
+
+Designed a modular 4×4 practice maze in Onshape at competition scale. I used shared variables and assembly mates for the universal posts and interchangeable wall panels. The 32 × 32 in MDF base has 25 locating holes on a 180 mm grid. I estimated $10–13 in filament at $8/kg PLA.
+
+CAD is done and I handed off the MDF fabrication. I still need to print the parts and check the fit.
+
+![Onshape model of the 4×4 practice maze](images/build-log/modular-maze.png)
+
+## Next steps
+
+- Repeat the V2.5 turn tests and implement straight-line velocity control.
+- Integrate and calibrate the wall sensors, then tune wall centering.
+- Print, fit-test, and assemble the practice maze.
+- Add maze mapping and flood-fill navigation.
+
+<details>
+<summary>Original build checklist</summary>
+
 
 - Project chosen and scoped
 - BOM complete and verified
@@ -113,9 +154,7 @@ BOM: [Micromouse BOM — FINAL v2 (ToF + MPU6500)](../hardware/micromouse-bom.xl
 - Short every component and have to order new ones
 - **MAZE SOLVED**
 
-## Challenges
-
-## Photos
+</details>
 
 ## Resources
 
